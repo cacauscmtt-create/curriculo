@@ -1,24 +1,43 @@
 # Currículo
 
-Este projeto é uma aplicação simples de gestão de currículos construída com **Next.js 16**, **React 19** e **Tailwind CSS**.
+Aplicação de gestão de currículos construída com **Next.js App Router**, **React 19**, **TypeScript** e **Tailwind CSS**.
 
-## Sobre o projeto
+## O que o projeto faz
 
-A aplicação permite:
+- lista currículos pré-carregados e salvos no `localStorage`
+- exibe detalhes de cada currículo em rota dinâmica
+- permite cadastrar novo currículo por formulário com validação
+- mantém o estado do menu ativo no cabeçalho
+- usa componentes de layout `Header`, `Nav` e `Footer`
 
-- listar currículos cadastrados
-- visualizar os detalhes de cada currículo
-- criar um novo currículo usando um formulário
-- armazenar dados localmente no navegador via `localStorage`
+## Principais rotas
 
-A página principal está em `/sistema/paginas/curriculos` e cada currículo tem um detalhe em `/sistema/paginas/curriculos/[id]`.
+- `/` — página inicial do sistema
+- `/sistema/paginas/curriculos` — lista de currículos
+- `/sistema/paginas/curriculos/novo` — formulário de cadastro
+- `/sistema/paginas/curriculos/[id]` — detalhe de currículo
 
 ## Estrutura principal
 
-- `src/app/sistema/paginas/curriculos/page.tsx` — lista de currículos
-- `src/app/sistema/paginas/curriculos/[id]/page.tsx` — detalhe de currículo
-- `src/app/sistema/paginas/curriculos/novo/page.tsx` — formulário para criar currículo
-- `src/data/curriculos.ts` — dados iniciais de exemplo
+- `src/app/page.tsx` — homepage
+- `src/app/layout.tsx` — layout global com `Header` e `Footer`
+- `src/components/Header.tsx` — cabeçalho com menu e ícone
+- `src/components/Nav.tsx` — navegação com link ativo e `focus-visible`
+- `src/components/Footer.tsx` — rodapé simples e responsivo
+- `src/components/forms/CurriculoForm.tsx` — formulário de cadastro com React Hook Form
+- `src/schemas/curriculoSchema.ts` — validação de formulário com Yup
+- `src/data/curriculos.ts` — dados iniciais de currículos
+
+## Tecnologias
+
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS
+- react-hook-form
+- yup
+- react-icons
+- sonner (toast)
 
 ## Como executar
 
@@ -27,13 +46,10 @@ npm install
 npm run dev
 ```
 
-Abra `http://localhost:3000/sistema/paginas/curriculos` no navegador.
+Acesse `http://localhost:3000` e use o menu para navegar.
 
 ## Observações
 
-- Os currículos são mantidos localmente no navegador.
-- Em um app real, os dados deveriam ser salvos em uma API ou banco de dados.
-
-## GitHub
-
-Repositório: `https://github.com/NicoRobin6719/curriculo`
+- Os currículos são persistidos no `localStorage` do navegador.
+- O projeto atualmente usa um formulário com validação no cliente.
+- A navegação e o layout são construídos com componentes personalizados.
